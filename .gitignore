@@ -1,0 +1,22 @@
+# Data: downloaded and rebuilt by the scripts
+datos_originales/
+datos_procesados/
+
+# LaTeX build files
+informe/build/
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+
+# Python and R session files
+__pycache__/
+.Rhistory
+.RData
+.Rproj.user/
+
+# System files
+.DS_Store
+Thumbs.db
+desktop.ini

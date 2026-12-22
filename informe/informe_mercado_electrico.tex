@@ -1,0 +1,164 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands,es-nodecimaldot]{babel}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{graphicx,booktabs,array,caption,float,amsmath,enumitem,setspace,xcolor,titlesec,fancyhdr}
+\usepackage[round]{natbib}
+\usepackage[hidelinks]{hyperref}
+\definecolor{azul}{HTML}{1F4E79}
+\titleformat{\section}{\large\bfseries\color{azul}}{\thesection.}{0.6em}{}
+\captionsetup{font=small,labelfont=bf,justification=raggedright,singlelinecheck=false}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setstretch{1.1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray}Demanda, precio y renovables en el sistema eléctrico español}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\graphicspath{{../resultados/figuras/}}
+\input{tablas/cifras.tex}
+\newcommand{\nota}[1]{\par\vspace{4pt}{\footnotesize\setlength{\parskip}{0pt}\raggedright #1\par}}
+
+\begin{document}
+
+{\color{azul}\rule{\textwidth}{1pt}}\\[0.25cm]
+{\LARGE\bfseries Demanda, precio y renovables en el sistema eléctrico español, 2015-2026\par}
+\vspace{0.25cm}
+{\large Previsión a 12 meses y distancia al objetivo del PNIEC para 2030\par}
+\vspace{0.15cm}
+{\color{azul}\rule{\textwidth}{1pt}}\\[0.2cm]
+Dax Mancilla, economista. Madrid, diciembre de 2026
+
+\section*{Resumen}
+
+El Plan Nacional Integrado de Energía y Clima (PNIEC) fija que el 81 \% de la electricidad de 2030 sea renovable. Este informe usa los datos mensuales de Red Eléctrica entre enero de 2015 y noviembre de 2026 para ver cuánto falta, qué ha pasado con los precios y qué cabe esperar en los próximos doce meses.
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item La cuota renovable subió del \cuotaQuince{} \% en 2015 al \cuotaMax{} \% en los doce meses que terminaron en \cuotaMaxMes{}. Desde entonces no ha avanzado: en noviembre de 2026 era del \cuotaHoy{} \%.
+\item Para llegar al 81 \% tendría que ganar \ritmoNec{} puntos al año. Entre 2019 y 2024, su mejor etapa, ganó \ritmoCinco{}. Si repitiera ese ritmo, en 2030 estaría en el \finCinco{} \%.
+\item Los servicios de ajuste del sistema costaban \ajusteDiecinueve{} €/MWh en 2019 y \ajusteVeintiseis{} en 2026. Ya son el \pesoAjusteVeintiseis{} \% del precio final.
+\item En los meses con diez puntos más de cuota renovable, el precio del mercado diario es entre un \efTrim{} \% y un \efBase{} \% más bajo, a igual demanda y época del año.
+\item Para los próximos doce meses se prevé una demanda de \demPrev{} TWh, casi igual a la de los doce anteriores, y una cuota renovable cercana al \cuotaPrev{} \%. El precio no se puede prever a un año solo con su historia.
+\end{itemize}
+
+\section{Datos}
+
+Los datos proceden de REData, la API pública de Red Eléctrica \citep{redata}. Se usan tres indicadores mensuales del sistema nacional: la demanda, la generación por tecnología y los componentes del precio final de la energía. Hay 143 meses, sin huecos.
+
+La cuota renovable es la generación de las tecnologías que Red Eléctrica clasifica como renovables dividida entre la generación total. Para quitar el efecto de las estaciones, en los gráficos se calcula con la suma de los últimos doce meses.
+
+Antes de analizar los datos se hicieron dos comprobaciones. La suma de las tecnologías coincide con el total publicado en todos los meses. Y las cifras anuales se compararon con las de Red Eléctrica: la cuota de 2024 es la misma (56,8 \%), la de 2025 sale una décima mayor (\cuotaVeinticinco{} \% frente a 55,5 \%) y la demanda de 2025, un \demOficialDif{} \% más alta que los 256.086 GWh del informe anual \citep{ree2025}. La API incorpora revisiones posteriores a la publicación de los informes.
+
+\section{Demanda y generación}
+
+La demanda cayó hasta 2023 y ha vuelto a crecer. En 2025 fue de \demVeinticinco{} TWh, un \varDemVeinticinco{} \% más que en 2024, y entre enero y noviembre de 2026 aumentó otro \varDemYtd{} \% (cuadro~\ref{tab:anual}).
+
+\begin{table}[H]
+\caption{Demanda, generación renovable y precio, 2015-2026}\label{tab:anual}
+\footnotesize\setlength{\tabcolsep}{4.5pt}
+\input{tablas/T1_anual.tex}
+\nota{Demanda y tecnologías en TWh, cuota renovable en \% y precios en €/MWh, ponderados por la energía de cada mes. Diario: mercado diario. Ajuste: servicios de ajuste. Final: precio final, que incluye otros componentes. * Enero a noviembre. Fuente: elaboración propia con datos de Red Eléctrica.}
+\end{table}
+
+La cuota renovable mejoró sobre todo entre 2019 y 2024, cuando la solar fotovoltaica pasó de 9 a 45 TWh y el carbón casi desapareció. Desde octubre de 2024 está estancada (figura~\ref{fig:cuota}).
+
+\begin{figure}[H]
+\caption{Cuota renovable en la generación eléctrica}\label{fig:cuota}
+\includegraphics[width=0.92\textwidth]{F1_cuota_renovable.png}
+\end{figure}
+
+La solar no ha dejado de crecer. Entre enero y noviembre de 2026 produjo \difSolar{} TWh más que en los mismos meses de 2024. Pero la eólica produjo \difEolica{} TWh menos y la hidráulica \difHidro{} menos, de modo que el conjunto de las renovables solo aumentó \difRenov{} TWh. Como la generación total subió \difGen{} TWh, el resto lo cubrieron sobre todo los ciclos combinados de gas, con \difCiclo{} TWh más (figura~\ref{fig:tec}).
+
+\begin{figure}[H]
+\caption{Generación por tecnología}\label{fig:tec}
+\includegraphics[width=0.92\textwidth]{F2_tecnologias.png}
+\end{figure}
+
+\section{El precio}
+
+El precio del mercado diario bajó de \diarioVeintidos{} €/MWh en 2022 a \diarioVeinticuatro{} en 2024. En 2026 ha vuelto a subir, hasta \diarioVeintiseis{} €/MWh de media, con una diferencia enorme entre febrero (\diarioFeb{}) y noviembre (\diarioNov{}). La subida coincide con el encarecimiento del gas, que marca el precio en las horas en que hacen falta los ciclos combinados \citep{elfolio2026}.
+
+El otro cambio está en los servicios de ajuste, los mecanismos con los que Red Eléctrica mantiene el equilibrio y la seguridad de la red. En 2019 suponían \ajusteDiecinueve{} €/MWh, un \pesoAjusteDiecinueve{} \% del precio final. En 2026 han costado \ajusteVeintiseis{} €/MWh, el \pesoAjusteVeintiseis{} \% (figura~\ref{fig:precio}). Multiplicado por la energía de cada mes son unos \costeAjuste{} millones de euros hasta noviembre, muy cerca de los 5.135 millones que se publicaron con datos del operador \citep{capital2026}. La mayor partida son las restricciones técnicas, que han aumentado con la operación reforzada posterior al apagón del 28 de abril de 2025, con la entrada de más renovables y con el precio del gas \citep{roams2026}.
+
+\begin{figure}[H]
+\caption{Precio final de la electricidad por componentes}\label{fig:precio}
+\includegraphics[width=0.92\textwidth]{F3_precio_componentes.png}
+\end{figure}
+
+Para medir la relación entre renovables y precio se estimó una regresión del logaritmo del precio mensual sobre la cuota renovable. Sin controles no aparece ninguna relación clara, porque el precio del gas cambia mucho de un año a otro y lo tapa. Al comparar meses con la misma demanda, el mismo mes del calendario y el mismo año, diez puntos más de cuota renovable van con un precio un \efBase{} \% más bajo (cuadro~\ref{tab:precio}).
+
+El gas también cambió mucho dentro de 2021, 2022 y 2026, así que se repitió el cálculo de dos formas: sin esos tres años y comparando solo meses del mismo trimestre. El resultado baja al \efSin{} \% y al \efTrim{} \%, y sigue siendo claro.
+
+\begin{table}[H]
+\caption{Diferencia en el precio del mercado diario por cada 10 puntos más de cuota renovable}\label{tab:precio}
+\small
+\input{tablas/T3_precio.tex}
+\nota{Regresión del logaritmo del precio mensual del mercado diario. Errores estándar de Newey-West con tres retardos. Fuente: elaboración propia con datos de Red Eléctrica.}
+\end{table}
+
+\section{Previsión a 12 meses}
+
+Se compararon tres métodos de series temporales: suavizado exponencial (ETS), ARIMA con selección automática y la media de los dos. Como referencia se usó la previsión más sencilla, repetir el valor del mismo mes del año anterior. Los modelos se estimaron en logaritmos.
+
+La comparación se hizo fuera de muestra. En cada uno de los \nOrigenes{} meses entre diciembre de 2020 y octubre de 2026 se estimaron los modelos con los datos conocidos hasta entonces y se compararon sus previsiones con lo que ocurrió después (cuadro~\ref{tab:val}).
+
+\begin{table}[H]
+\caption{Error medio de previsión fuera de muestra (en \%)}\label{tab:val}
+\small\setlength{\tabcolsep}{7pt}
+\input{tablas/T2_validacion.tex}
+\nota{Las tres primeras columnas son el error a un mes; las tres últimas, el error medio de los horizontes de 1 a 12 meses. Error absoluto medio en porcentaje. Fuente: elaboración propia.}
+\end{table}
+
+En cada serie se eligió el modelo con menor error cuadrático medio. En las tres mejora la referencia, aunque no por igual. En la demanda, ARIMA no lo consigue.
+
+\textbf{Demanda.} El mejor es ETS, con un error medio del \mapeDem{} \%. Para los doce meses que van hasta noviembre de 2027 prevé \demPrev{} TWh, frente a los \demDoce{} de los doce anteriores. El modelo elegido no tiene tendencia, así que si la demanda sigue creciendo como en 2025 y 2026 la previsión se quedará corta.
+
+\textbf{Cuota renovable.} Funciona mejor la media de ETS y ARIMA, con un error del \mapeCuo{} \% (unos cinco puntos de cuota). Prevé una media del \cuotaPrev{} \%, con el máximo en primavera (figura~\ref{fig:prev}). El intervalo es ancho porque la producción depende del viento y de la lluvia.
+
+\textbf{Precio.} A un mes, ETS falla un 31 \%, menos de la mitad que la referencia. A más plazo el error medio sube al \mapePre{} \%. La previsión consiste en repetir el último precio, con un intervalo a doce meses de \precioInf{} a \precioSup{} €/MWh, que no sirve para decidir nada. Para prever el precio a un año harían falta el gas, los derechos de emisión y los contratos a futuro.
+
+\begin{figure}[H]
+\caption{Previsión de diciembre de 2026 a noviembre de 2027}\label{fig:prev}
+\includegraphics[width=0.9\textwidth]{F4_prevision.png}
+\end{figure}
+
+\section{Distancia al objetivo del PNIEC}
+
+La actualización del PNIEC, aprobada en septiembre de 2024, eleva al 81 \% la parte renovable de la electricidad en 2030 \citep{miteco2024}. Con la cuota de los últimos doce meses en el \cuotaHoy{} \%, quedan algo más de cuatro años para ganar 25 puntos, \ritmoNec{} por año.
+
+La figura~\ref{fig:pniec} prolonga hasta 2030 tres ritmos ya observados. Con el de noviembre de 2019 a noviembre de 2024 (\ritmoCinco{} puntos al año) se llegaría al \finCinco{} \%. Con la media de los siete últimos años (\ritmoSiete{} puntos), al \finSiete{} \%. Con el de los dos últimos, la cuota se quedaría en el \finDos{} \%. No son previsiones: sirven para ver el tamaño del esfuerzo que falta.
+
+\begin{figure}[H]
+\caption{Cuota renovable y objetivo del PNIEC para 2030}\label{fig:pniec}
+\includegraphics[width=0.92\textwidth]{F5_pniec.png}
+\end{figure}
+
+\section{Conclusiones}
+
+La cuota renovable está a 25 puntos del objetivo de 2030 y lleva dos años sin subir. La fotovoltaica ha crecido mucho en ese tiempo, pero han producido menos la eólica y la hidráulica, y además se genera más electricidad que antes. Al ritmo de 2019-2024 tampoco se llegaría al 81 \%.
+
+En los precios hay dos movimientos distintos. Los meses con más renovables tienen un mercado diario más barato, y a la vez los servicios de ajuste pesan cada vez más en el precio final. Por eso conviene seguir los dos: con el mercado diario solo se ve alrededor del 80 \% del coste.
+
+\section{Limitaciones}
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item La relación entre renovables y precio es una asociación entre medias mensuales, no un efecto causal. No se dispone del precio del gas en la misma fuente, y los controles por año o trimestre solo recogen una parte de sus cambios.
+\item La cuota no incluye el autoconsumo. Con él, Red Eléctrica estimaba para 2025 una cuota algo más alta.
+\item Las previsiones prolongan lo que muestran las series. El intervalo de la media de ETS y ARIMA es aproximado: promedia los de los dos modelos. No tienen en cuenta decisiones futuras, como el cierre de centrales nucleares, ni cambios bruscos del precio del gas.
+\item Los datos de los últimos meses pueden revisarse.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}\raggedright
+\bibitem[Capital(2026)]{capital2026} Capital (2026). Los costes de ajuste del sistema eléctrico superan los 5.135 millones hasta noviembre, un 35,6 \% más. \href{https://capital.es/economia/los-costes-de-ajuste-del-sistema-electrico-superan-los-5-135-millones-hasta-noviembre-un-35-6-mas/241446}{\texttt{capital.es}}
+\bibitem[El Folio(2026)]{elfolio2026} El Folio (2026). La luz cierra noviembre en máximos desde finales de 2022. \href{https://elfolio.es/precio-de-la-luz-noviembre-2026-maximos-desde-2022/}{\texttt{elfolio.es}}
+\bibitem[MITECO(2024)]{miteco2024} Ministerio para la Transición Ecológica y el Reto Demográfico (2024). El Gobierno aprueba la actualización del Plan Nacional Integrado de Energía y Clima 2023-2030. Nota de prensa, 24 de septiembre.
+\bibitem[Red Eléctrica(2026a)]{ree2025} Red Eléctrica (2026a). El sistema eléctrico español 2025. Evolución de la demanda. \url{https://www.sistemaelectrico-ree.es/}
+\bibitem[Red Eléctrica(2026b)]{redata} Red Eléctrica (2026b). REData. API de datos. Consulta: 22 de diciembre de 2026. \url{https://www.ree.es/es/datos/apidatos}
+\bibitem[Roams(2026)]{roams2026} Roams (2026). Un año y medio después del apagón, la CNMC pide a REE que revise quién paga la estabilidad de la red. \href{https://roams.es/actualidad/energia/ano-medio-despues-apagon-cnmc-quien-paga-estabilidad-red/}{\texttt{roams.es}}
+\end{thebibliography}
+
+\end{document}

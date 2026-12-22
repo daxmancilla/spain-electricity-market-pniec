@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+type: software
+title: "Electricity demand, prices and renewables in Spain, 2015-2026, and the 2030 PNIEC target"
+abstract: >-
+  Python and R code and report on the Spanish electricity system with monthly
+  data from Red Eléctrica (REData), January 2015 to November 2026: renewable
+  share, generation by technology, components of the final price, association
+  between renewables and the day-ahead price, out-of-sample comparison of ETS
+  and ARIMA forecasts, and distance to the 81% renewable target for 2030.
+authors:
+  - family-names: "Mancilla Paucar"
+    given-names: "Dax Kevin"
+    orcid: "https://orcid.org/0009-0005-2070-996X"
+repository-code: "https://github.com/daxmancilla/spain-electricity-market-pniec"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-22"
+keywords:
+  - electricity market
+  - renewable energy
+  - PNIEC
+  - time series
+  - forecasting
+  - ARIMA
+  - Red Eléctrica
+  - Spain
+  - Python
+  - R
